@@ -1,0 +1,96 @@
+.gift-dashboard-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 980px;
+  justify-items: center;
+  align-items: stretch;
+  margin: 0 auto;
+}
+
+.gift-card-shell {
+  width: 100%;
+  max-width: 180px;
+  justify-self: center;
+}
+
+.gift-card-surface {
+  padding: 20px 16px;
+  margin: 0;
+  border-radius: 22px;
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+  position: relative;
+  overflow: hidden;
+  min-height: 156px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  animation: giftCardFloat 4.2s ease-in-out infinite;
+}
+
+.gift-card-surface::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,77,166,0.12));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: -1;
+}
+
+.gift-card-surface:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.gift-card-surface:hover::before {
+  opacity: 1;
+}
+
+.gift-card-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+}
+
+.gift-card-emoji {
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+}
+
+@keyframes giftCardFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .gift-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .gift-card-shell {
+    max-width: none;
+  }
+}

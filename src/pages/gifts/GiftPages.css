@@ -1,0 +1,163 @@
+.gift-page-shell {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: clamp(320px, 62vh, 560px);
+  padding: 0 0 2rem;
+}
+
+.gift-page-card {
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1.15rem, 2.6vw, 2rem);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: giftCardFloat 6s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.gift-page-card::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(255, 77, 166, 0.16), transparent 42%);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+  animation: giftCardGlow 5s ease-in-out infinite alternate;
+}
+
+.gift-page-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gift-page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100%;
+}
+
+.gift-page-content > * {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.gift-page-content > .gift-page-box,
+.gift-page-content > .gift-page-stack {
+  width: min(100%, 760px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gift-page-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  gap: 1.2rem;
+}
+
+.gift-page-box {
+  position: relative;
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 1.35rem 1.15rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.045);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: softRise 4.8s ease-in-out infinite;
+}
+
+.gift-page-box:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 40px rgba(255, 77, 166, 0.16);
+  border-color: rgba(255, 77, 166, 0.28);
+}
+
+.gift-page-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.gift-page-title {
+  margin: 0.2rem 0 0.35rem;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@keyframes giftCardFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes giftCardGlow {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes softRise {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 768px) {
+  .gift-page-card {
+    padding: 1rem;
+  }
+
+  .gift-page-box {
+    padding: 1rem;
+    border-radius: 20px;
+  }
+}

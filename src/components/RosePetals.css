@@ -1,0 +1,41 @@
+/* RosePetals.css */
+.rose-petal-item {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  will-change: transform, opacity;
+  animation: petalPhysics var(--petal-duration) linear var(--petal-delay) infinite;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 5px rgba(255, 77, 166, 0.5));
+  user-select: none;
+}
+
+@keyframes petalPhysics {
+  0% {
+    transform: translateY(-80px) translateX(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--max-opacity, 0.8);
+  }
+  50% {
+    transform: 
+      translateY(50vh) 
+      translateX(calc(var(--sway-amplitude) * 1.5)) 
+      rotateX(180deg) 
+      rotateY(360deg) 
+      rotateZ(180deg);
+  }
+  90% {
+    opacity: var(--max-opacity, 0.8);
+  }
+  100% {
+    transform: 
+      translateY(105vh) 
+      translateX(var(--sway-amplitude)) 
+      rotateX(360deg) 
+      rotateY(720deg) 
+      rotateZ(360deg);
+    opacity: 0;
+  }
+}

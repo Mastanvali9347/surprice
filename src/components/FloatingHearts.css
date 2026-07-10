@@ -1,0 +1,43 @@
+/* FloatingHearts.css */
+.floating-heart-item {
+  position: fixed;
+  pointer-events: none;
+  font-family: inherit;
+  user-select: none;
+  z-index: 2;
+  will-change: transform, opacity;
+  animation: floatSway var(--float-duration) ease-in-out var(--float-delay) infinite;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--heart-glow-color, rgba(255, 77, 166, 0.6)));
+  display: inline-block;
+  transition: filter 0.3s ease;
+}
+
+@keyframes floatSway {
+  0% {
+    transform: translateY(105vh) translateX(0) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--max-opacity, 0.85);
+  }
+  50% {
+    transform: translateY(50vh) translateX(calc(var(--sway-distance) * 1.5)) scale(var(--mid-scale, 1.1)) rotate(180deg);
+  }
+  90% {
+    opacity: var(--max-opacity, 0.85);
+  }
+  100% {
+    transform: translateY(-15vh) translateX(var(--sway-distance)) scale(var(--end-scale, 0.8)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Pulsing heart container for extra juice */
+.hearts-container-wrap {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}

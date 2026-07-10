@@ -1,0 +1,133 @@
+/* AudioController.css */
+.audio-controller-wrap {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 50px;
+  padding: 6px;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+}
+
+/* Horizontal sliding container on hover */
+.volume-slider-container {
+  display: flex;
+  align-items: center;
+  width: 0px;
+  opacity: 0;
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease;
+  overflow: hidden;
+  padding-left: 0;
+}
+
+.audio-controller-wrap:hover .volume-slider-container {
+  width: 100px;
+  opacity: 1;
+  padding-left: 10px;
+  padding-right: 8px;
+}
+
+/* Custom styled volume slider input */
+.volume-slider-bar {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 77, 166, 0.2);
+  outline: none;
+  cursor: none;
+  position: relative;
+}
+
+.volume-slider-bar::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: none;
+}
+
+.volume-slider-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FF4DA6;
+  box-shadow: 0 0 10px #FF4DA6;
+  cursor: none;
+  margin-top: -4px;
+  transition: transform 0.15s ease;
+}
+
+.volume-slider-bar::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+/* Equalizer Visualizer Bars */
+.audio-visualizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  width: 18px;
+  margin-right: 6px;
+}
+
+.visualizer-bar {
+  width: 3px;
+  height: 100%;
+  background-color: #FF4DA6;
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: bounceBar 1.2s ease-in-out infinite alternate;
+  box-shadow: 0 0 4px rgba(255, 77, 166, 0.4);
+}
+
+/* Different animation delay and duration for each bar for natural variance */
+.visualizer-bar:nth-child(1) {
+  animation-duration: 0.8s;
+  animation-delay: -0.2s;
+}
+.visualizer-bar:nth-child(2) {
+  animation-duration: 1.1s;
+  animation-delay: -0.5s;
+}
+.visualizer-bar:nth-child(3) {
+  animation-duration: 0.9s;
+  animation-delay: -0.1s;
+}
+.visualizer-bar:nth-child(4) {
+  animation-duration: 1.3s;
+  animation-delay: -0.7s;
+}
+
+.audio-visualizer.is-paused .visualizer-bar {
+  animation-play-state: paused;
+  height: 3px !important;
+  transform: scaleY(0.2);
+  background-color: rgba(255, 77, 166, 0.5);
+  box-shadow: none;
+  transition: all 0.4s ease;
+}
+
+@keyframes bounceBar {
+  0% {
+    transform: scaleY(0.15);
+  }
+  15% {
+    transform: scaleY(0.6);
+  }
+  45% {
+    transform: scaleY(0.25);
+  }
+  75% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.15);
+  }
+}

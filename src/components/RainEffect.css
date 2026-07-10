@@ -1,0 +1,41 @@
+.rain-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.rain-drop {
+  position: absolute;
+  top: -20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(100,255,218,0.2));
+  box-shadow: 0 0 8px rgba(255,255,255,0.2);
+  animation-name: rain-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.rain-medium .rain-drop {
+  filter: blur(0.2px);
+}
+
+.rain-heavy .rain-drop {
+  background: linear-gradient(180deg, rgba(255,77,166,0.75), rgba(255,255,255,0.12));
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translate3d(0, -20px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(20px, 110vh, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
